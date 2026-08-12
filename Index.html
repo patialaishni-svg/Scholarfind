@@ -1,0 +1,1146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ScholarFind by Aru | Verified Indian Scholarships</title>
+
+<meta name="description"
+content="ScholarFind by Aru helps students discover verified scholarship opportunities listed on India's National Scholarship Portal.">
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f5f7ff;
+    color:#172033;
+    line-height:1.6;
+}
+
+/* HEADER */
+
+header{
+    background:linear-gradient(135deg,#263b9b,#536dfe);
+    color:white;
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 3px 15px rgba(0,0,0,.12);
+}
+
+.logo{
+    font-size:23px;
+    font-weight:800;
+}
+
+.logo span{
+    color:#ffe082;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:24px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#ffe082;
+}
+
+/* HERO */
+
+.hero{
+    background:white;
+    padding:80px 7%;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:clamp(38px,6vw,65px);
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#536dfe;
+}
+
+.hero p{
+    max-width:720px;
+    margin:auto;
+    color:#687286;
+    font-size:18px;
+}
+
+.hero-buttons{
+    margin-top:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:13px 21px;
+    border:none;
+    border-radius:12px;
+    background:#536dfe;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    cursor:pointer;
+    margin:5px;
+}
+
+.btn:hover{
+    opacity:.9;
+}
+
+.btn-light{
+    background:#eef1ff;
+    color:#3047c6;
+}
+
+/* TRUST BAR */
+
+.trust{
+    background:#eef1ff;
+    padding:15px 7%;
+    text-align:center;
+    color:#3047c6;
+    font-size:14px;
+    font-weight:bold;
+}
+
+/* CONTAINER */
+
+.container{
+    max-width:1120px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+/* FINDER */
+
+.finder{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 35px rgba(30,50,100,.08);
+    border:1px solid #e4e8f2;
+}
+
+.finder h2{
+    margin-bottom:6px;
+}
+
+.description{
+    color:#70798a;
+    margin-bottom:25px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+label{
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+input,
+select{
+    width:100%;
+    padding:13px;
+    border:1px solid #d7dce8;
+    border-radius:10px;
+    background:white;
+    font-size:14px;
+    outline:none;
+}
+
+input:focus,
+select:focus{
+    border-color:#536dfe;
+}
+
+.form-buttons{
+    margin-top:20px;
+}
+
+.notice{
+    margin-top:20px;
+    padding:15px;
+    background:#fff8e5;
+    border:1px solid #efd58c;
+    border-radius:12px;
+    color:#6e5400;
+    font-size:13px;
+}
+
+/* SECTION */
+
+.section{
+    margin-top:55px;
+}
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.section-header h2{
+    font-size:28px;
+}
+
+#resultCount{
+    color:#6b7485;
+    font-size:14px;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border:1px solid #e3e7ef;
+    border-radius:18px;
+    padding:23px;
+    box-shadow:0 8px 25px rgba(30,50,100,.06);
+    transition:.2s;
+}
+
+.card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 13px 30px rgba(30,50,100,.11);
+}
+
+.card h3{
+    font-size:19px;
+    line-height:1.35;
+    margin-bottom:7px;
+}
+
+.provider{
+    color:#6d7688;
+    font-size:13px;
+}
+
+.verified{
+    display:inline-block;
+    margin-top:9px;
+    padding:5px 9px;
+    border-radius:20px;
+    background:#e8f8ee;
+    color:#16733b;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.amount{
+    margin:15px 0;
+    font-size:20px;
+    font-weight:800;
+    color:#3047c6;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:15px;
+}
+
+.tag{
+    background:#eef1ff;
+    color:#3047c6;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.card p{
+    font-size:13px;
+    margin:7px 0;
+}
+
+.deadline{
+    margin-top:13px;
+    color:#9a5a00;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.card-buttons{
+    display:flex;
+    gap:8px;
+    margin-top:18px;
+}
+
+.card-buttons .btn{
+    flex:1;
+    text-align:center;
+    font-size:12px;
+    margin:0;
+}
+
+.empty{
+    grid-column:1/-1;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    color:#6e7788;
+}
+
+/* HOW IT WORKS */
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.step{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    border:1px solid #e3e7ef;
+    text-align:center;
+}
+
+.step-icon{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.step h3{
+    margin-bottom:8px;
+}
+
+.step p{
+    color:#687286;
+    font-size:14px;
+}
+
+/* ABOUT */
+
+.about{
+    background:#18213d;
+    color:white;
+    padding:35px;
+    border-radius:20px;
+}
+
+.about p{
+    color:#cbd1df;
+    margin-top:10px;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:60px;
+    padding:35px 7%;
+    background:#101628;
+    color:#c8cdda;
+    text-align:center;
+    font-size:13px;
+}
+
+footer strong{
+    color:white;
+    font-size:19px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+    header{
+        padding:16px 5%;
+    }
+
+    nav{
+        display:none;
+    }
+
+    .hero{
+        padding:55px 6%;
+    }
+
+    .form-grid,
+    .cards,
+    .steps{
+        grid-template-columns:1fr;
+    }
+
+    .finder{
+        padding:22px;
+    }
+
+    .section-header{
+        align-items:flex-start;
+        gap:10px;
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        🎓 ScholarFind <span>by Aru</span>
+    </div>
+
+    <nav>
+        <a href="#finder">Find</a>
+        <a href="#scholarships">Scholarships</a>
+        <a href="#how">How It Works</a>
+        <a href="#about">About</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>
+        Find Scholarships<br>
+        <span>You're Eligible For.</span>
+    </h1>
+
+    <p>
+        Discover scholarship opportunities listed on
+        India's official National Scholarship Portal.
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="#finder" class="btn">
+            🔎 Find Scholarships
+        </a>
+
+        <a href="#how" class="btn btn-light">
+            How It Works
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- TRUST -->
+
+<div class="trust">
+
+    ✓ Information sourced from official government scholarship portals
+    &nbsp; • &nbsp;
+    ✓ Always verify eligibility before applying
+
+</div>
+
+
+<main class="container">
+
+
+<!-- FINDER -->
+
+<section id="finder" class="finder">
+
+    <h2>🎯 Find Your Scholarships</h2>
+
+    <p class="description">
+        Tell us a little about yourself to discover relevant
+        scholarship opportunities.
+    </p>
+
+
+    <div class="form-grid">
+
+
+        <div>
+
+            <label>Education Level</label>
+
+            <select id="education">
+
+                <option value="">Any</option>
+
+                <option>Class 10</option>
+
+                <option>Class 11–12</option>
+
+                <option>Undergraduate</option>
+
+                <option>Postgraduate</option>
+
+            </select>
+
+        </div>
+
+
+        <div>
+
+            <label>State</label>
+
+            <select id="state">
+
+                <option value="">Any State</option>
+
+                <option>Himachal Pradesh</option>
+
+                <option>Punjab</option>
+
+                <option>Delhi</option>
+
+                <option>Haryana</option>
+
+                <option>Uttar Pradesh</option>
+
+                <option>Other</option>
+
+            </select>
+
+        </div>
+
+
+        <div>
+
+            <label>Your Marks (%)</label>
+
+            <input
+                id="marks"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="Example: 85"
+            >
+
+        </div>
+
+
+        <div>
+
+            <label>Annual Family Income</label>
+
+            <select id="income">
+
+                <option value="">Any</option>
+
+                <option value="100000">
+                    Below ₹1 lakh
+                </option>
+
+                <option value="250000">
+                    ₹1–2.5 lakh
+                </option>
+
+                <option value="500000">
+                    ₹2.5–5 lakh
+                </option>
+
+                <option value="99999999">
+                    Above ₹5 lakh
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div>
+
+            <label>Category</label>
+
+            <select id="category">
+
+                <option value="">Any</option>
+
+                <option>General</option>
+
+                <option>OBC</option>
+
+                <option>SC</option>
+
+                <option>ST</option>
+
+                <option>EWS</option>
+
+                <option>DNT</option>
+
+            </select>
+
+        </div>
+
+
+        <div>
+
+            <label>Gender</label>
+
+            <select id="gender">
+
+                <option value="">Any</option>
+
+                <option>Female</option>
+
+                <option>Male</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <div class="form-buttons">
+
+        <button
+            class="btn"
+            onclick="findScholarships()"
+        >
+            Find Matches
+        </button>
+
+        <button
+            class="btn btn-light"
+            onclick="resetFinder()"
+        >
+            Reset
+        </button>
+
+    </div>
+
+
+    <div class="notice">
+
+        <strong>Important:</strong>
+        ScholarFind is an independent student-information website.
+        It is not affiliated with the Government of India or the
+        National Scholarship Portal. Scholarship information can
+        change, so always check the official portal before applying.
+
+    </div>
+
+</section>
+
+
+
+<!-- RESULTS -->
+
+<section id="scholarships" class="section">
+
+    <div class="section-header">
+
+        <h2>🎓 Scholarship Opportunities</h2>
+
+        <span id="resultCount"></span>
+
+    </div>
+
+
+    <div id="results" class="cards"></div>
+
+</section>
+
+
+
+<!-- HOW IT WORKS -->
+
+<section id="how" class="section">
+
+    <div class="section-header">
+
+        <h2>How ScholarFind Works</h2>
+
+    </div>
+
+
+    <div class="steps">
+
+
+        <div class="step">
+
+            <div class="step-icon">
+                📝
+            </div>
+
+            <h3>1. Enter Details</h3>
+
+            <p>
+                Tell ScholarFind your education level,
+                state and other basic information.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-icon">
+                🎯
+            </div>
+
+            <h3>2. Find Matches</h3>
+
+            <p>
+                The website filters the scholarship
+                opportunities based on your answers.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-icon">
+                🔗
+            </div>
+
+            <h3>3. Verify & Apply</h3>
+
+            <p>
+                Open the official NSP website and
+                verify the complete eligibility criteria.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ABOUT -->
+
+<section id="about" class="section">
+
+    <div class="about">
+
+        <h2>
+            About ScholarFind by Aru
+        </h2>
+
+        <p>
+            ScholarFind by Aru is an independent project designed
+            to make scholarship discovery easier for students.
+        </p>
+
+        <p>
+            The website does not collect Aadhaar numbers, passwords,
+            bank details or scholarship application information.
+            Applications should be completed only through the
+            official scholarship provider.
+        </p>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <strong>
+        🎓 ScholarFind by Aru
+    </strong>
+
+    <br><br>
+
+    Independent scholarship discovery platform.
+
+    <br><br>
+
+    © 2026 ScholarFind by Aru
+
+    <br><br>
+
+    <small>
+        Source: National Scholarship Portal,
+        Government of India. Always verify current
+        eligibility and deadlines on the official portal.
+    </small>
+
+</footer>
+
+
+
+<script>
+
+/*
+========================================================
+VERIFIED SCHOLARSHIP DATA
+========================================================
+
+Source:
+National Scholarship Portal
+https://scholarships.gov.in/
+
+Academic Year:
+2026–27
+
+The scheme names and application status/deadlines
+below are based on the official NSP scheme listing.
+
+IMPORTANT:
+The eligibility details are intentionally described
+as "Check official criteria" rather than guessed.
+
+========================================================
+*/
+
+
+const scholarships = [
+
+    {
+        id: 1,
+
+        name:
+        "National Means Cum Merit Scholarship (NMMS)",
+
+        provider:
+        "Department of School Education & Literacy",
+
+        type:
+        "Merit Based",
+
+        education:
+        ["Class 8 / School Students"],
+
+        states:
+        ["All India"],
+
+        category:
+        ["All"],
+
+        gender:
+        "Any",
+
+        deadline:
+        "31 August 2026",
+
+        status:
+        "Applications open",
+
+        amount:
+        "Scholarship amount: check official guidelines",
+
+        description:
+        "A Government of India merit-based scholarship scheme. Check the official NSP guidelines and your State/UT requirements for complete eligibility.",
+
+        url:
+        "https://scholarships.gov.in/All-Scholarships"
+    },
+
+
+    {
+        id: 2,
+
+        name:
+        "PM YASASVI Central Sector Scheme of Top Class Education in Schools for OBC, EBC and DNT Students",
+
+        provider:
+        "Department of Social Justice & Empowerment",
+
+        type:
+        "Merit Based",
+
+        education:
+        ["School Students"],
+
+        states:
+        ["All India"],
+
+        category:
+        ["OBC","EBC","DNT"],
+
+        gender:
+        "Any",
+
+        deadline:
+        "31 August 2026",
+
+        status:
+        "Renewal applications open",
+
+        amount:
+        "Check official scheme guidelines",
+
+        description:
+        "Official NSP scheme for OBC, EBC and DNT students. The current 2026–27 NSP listing specifies renewal applications; verify whether you qualify before applying.",
+
+        url:
+        "https://scholarships.gov.in/All-Scholarships"
+    },
+
+
+    {
+        id: 3,
+
+        name:
+        "AICTE Pragati Scholarship Scheme for Girl Students — Technical Degree",
+
+        provider:
+        "All India Council for Technical Education (AICTE)",
+
+        type:
+        "Merit Based",
+
+        education:
+        ["Undergraduate"],
+
+        states:
+        ["All India"],
+
+        category:
+        ["All"],
+
+        gender:
+        "Female",
+
+        deadline:
+        "31 October 2026",
+
+        status:
+        "Applications open",
+
+        amount:
+        "Check official AICTE guidelines",
+
+        description:
+        "Official AICTE scholarship scheme for eligible girl students pursuing technical degree programmes. Verify programme and family-income requirements on the official scheme page.",
+
+        url:
+        "https://scholarships.gov.in/All-Scholarships"
+    },
+
+
+    {
+        id: 4,
+
+        name:
+        "AICTE Pragati Scholarship Scheme for Girl Students — Technical Diploma",
+
+        provider:
+        "All India Council for Technical Education (AICTE)",
+
+        type:
+        "Merit Based",
+
+        education:
+        ["Diploma / Technical Education"],
+
+        states:
+        ["All India"],
+
+        category:
+        ["All"],
+
+        gender:
+        "Female",
+
+        deadline:
+        "31 October 2026",
+
+        status:
+        "Applications open",
+
+        amount:
+        "Check official AICTE guidelines",
+
+        description:
+        "Official AICTE scholarship scheme for eligible girl students in technical diploma programmes. Check the official criteria before applying.",
+
+        url:
+        "https://scholarships.gov.in/All-Scholarships"
+    },
+
+
+    {
+        id: 5,
+
+        name:
+        "AICTE Saksham Scholarship Scheme — Technical Degree",
+
+        provider:
+        "All India Council for Technical Education (AICTE)",
+
+        type:
+        "Welfare Based",
+
+        education:
+        ["Undergraduate"],
+
+        states:
+        ["All India"],
+
+        category:
+        ["Students with disabilities"],
+
+        gender:
+        "Any",
+
+        deadline:
+        "31 October 2026",
+
+        status:
+        "Applications open",
+
+        amount:
+        "Check official AICTE guidelines",
+
+        description:
+        "Official AICTE welfare-based scholarship for eligible specially-abled students pursuing technical degree programmes.",
+
+        url:
+        "https://scholarships.gov.in/All-Scholarships"
+    },
+
+
+    {
+        id: 6,
+
+        name:
+        "AICTE Saksham Scholarship Scheme — Technical Diploma",
+
+        provider:
+        "All India Council for Technical Education (AICTE)",
+
+        type:
+        "Welfare Based",
+
+        education:
+        ["Diploma / Technical Education"],
+
+        states:
+        ["All India"],
+
+        category:
+        ["Students with disabilities"],
+
+        gender:
+        "Any",
+
+        deadline:
+        "31 October 2026",
+
+        status:
+        "Applications open",
+
+        amount:
+        "Check official AICTE guidelines",
+
+        description:
+        "Official AICTE welfare-based scholarship for eligible specially-abled students pursuing technical diploma programmes.",
+
+        url:
+        "https://scholarships.gov.in/All-Scholarships"
+    },
+
+
+    {
+        id: 7,
+
+        name:
+        "Financial Assistance for Education to the Wards of Beedi/Cine/IOMC/LSDM Workers — Pre-Matric",
+
+        provider:
+        "Ministry of Labour & Employment",
+
+        type:
+        "Welfare Based",
+
+        education:
+        ["School Students"],
+
+        states:
+        ["All India"],
+
+        category:
+        ["Eligible worker wards"],
+
+        gender:
+        "Any",
+
+        deadline:
+        "31 August 2026",
+
+        status:
+        "Applications open",
+
+        amount:
+        "Check official scheme guidelines",
+
+        description:
+        "Financial assistance scheme for eligible wards of specified workers. Verify the worker-category and other conditions on the official NSP guidelines.",
+
+        url:
+        "https://scholarships.gov.in/All-Scholarships"
+    },
+
+
+    {
+        id: 8,
+
+        name:
+        "Pre-Matric Scholarship for Students with Disabilities",
+
+        provider:
+        "Department of Empowerment of Persons with Disabilities",
+
+        type:
+        "Welfare Based",
+
+        education:
+        ["School Students"],
+
+        states:
+        ["All India"],
+
+        category:
+        ["Students with disabilities"],
+
+        gender:
+ 
